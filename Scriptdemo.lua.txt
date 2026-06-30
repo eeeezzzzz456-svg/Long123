@@ -1,0 +1,907 @@
+loadstring(game:HttpGet(("https://raw.githubusercontent.com/daucobonhi/Ui-Redz-V2/refs/heads/main/UiREDzV2.lua")))()
+
+
+local Window = MakeWindow({
+
+  Hub = {
+
+    Title = "long Roblox",
+
+    Animation = "tiktok: long Roblox"
+
+  },
+
+  Key = {
+
+    KeySystem = false,
+
+    Title = "Key System",
+
+    Description = "",
+
+    KeyLink = "",
+
+    Keys = {"1234"},
+
+    Notifi = {
+
+      Notifications = true,
+
+      CorrectKey = "Running the Script...",
+
+      Incorrectkey = "The key is incorrect",
+
+      CopyKeyLink = "Copied to Clipboard"
+
+    }
+
+  }
+
+})
+
+
+MinimizeButton({
+
+  Image = "http://www.roblox.com/asset/?id=83190276951914",
+
+  Size = {60, 60},
+
+  Color = Color3.fromRGB(10, 10, 10),
+
+  Corner = true,
+
+  Stroke = false,
+
+  StrokeColor = Color3.fromRGB(255, 0, 0)
+
+})
+
+
+-- ==================== TẠO TAB ====================
+
+local Tab1o = MakeTab({Name = "  level và seven"})
+
+local Tab2o = MakeTab({Name = "Script tổng hợp"})
+
+local Tab3o = MakeTab({Name = "🎯 Aimbot vòng tròn"})
+
+
+-- ==================== BUTTON TAB 1 ====================
+
+AddButton(Tab1o, {
+
+  Name = "RUBUV6",
+
+  Callback = function()
+
+    local Settings = {
+
+      JoinTeam = "Pirates";
+
+      Translator = true;
+
+    }
+
+    repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Teddyseetink/RUBU/refs/heads/main/RUBUV6.lua"))()
+
+  end
+
+})
+
+
+AddButton(Tab1o, {
+
+  Name = "BananaHub",
+
+  Callback = function()
+
+    local Settings = {
+
+      JoinTeam = "Pirates";
+
+      Translator = true;
+
+    }
+
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/longhihilonghihi-hub/BananaHub/refs/heads/main/CombackVersion"))()
+
+  end
+
+})
+
+
+-- ==================== CẤU HÌNH AIMBOT ====================
+
+local AimbotConfig = {
+
+  Enabled = false,
+
+  TeamCheck = false,
+
+  WallCheck = false,
+
+  BlatantMode = false,
+
+  Smoothness = 0.2,
+
+  FOVRadius = 150,
+
+  ShowFOV = false
+
+}
+
+
+-- Biến toàn cục để truy cập từ các hàm khác
+
+getgenv().Aimbot = AimbotConfig
+
+
+-- ==================== HÀM TẠO VÒNG TRÒN FOV ====================
+
+function CreateFOVCircle()
+
+  -- Xóa vòng tròn cũ
+
+  local oldCircle = game.CoreGui:FindFirstChild("FOVCircle")
+
+  if oldCircle then oldCircle:Destroy() end
+
+  
+
+  -- Tạo vòng tròn mới
+
+  local FOVCircle = Instance.new("ImageLabel")
+
+  FOVCircle.Parent = game.CoreGui
+
+  FOVCircle.Name = "FOVCircle"
+
+  FOVCircle.Size = UDim2.new(0, AimbotConfig.FOVRadius * 2, 0, AimbotConfig.FOVRadius * 2)
+
+  FOVCircle.Position = UDim2.new(0.5, -AimbotConfig.FOVRadius, 0.5, -AimbotConfig.FOVRadius)
+
+  FOVCircle.BackgroundTransparency = 1
+
+  FOVCircle.Image = "rbxassetid://3926305904"
+
+  FOVCircle.ImageColor3 = Color3.fromRGB(255, 255, 255)
+
+  FOVCircle.ImageTransparency = 0.85
+
+  FOVCircle.ZIndex = 5
+
+  FOVCircle.Visible = AimbotConfig.ShowFOV
+
+  
+
+  -- Thêm viền sáng
+
+  local Glow = Instance.new("ImageLabel")
+
+  Glow.Parent = FOVCircle
+
+  Glow.Size = UDim2.new(1.1, 0, 1.1, 0)
+
+  Glow.Position = UDim2.new(-0.05, 0, -0.05, 0)
+
+  Glow.BackgroundTransparency = 1
+
+  Glow.Image = "rbxassetid://3926305904"
+
+  Glow.ImageColor3 = Color3.fromRGB(0, 255, 0)
+
+  Glow.ImageTransparency = 0.9
+
+  Glow.ZIndex = 4
+
+  Glow.Name = "Glow"
+
+  
+
+  -- Thêm text hiển thị bán kính
+
+  local RadiusText = Instance.new("TextLabel")
+
+  RadiusText.Parent = FOVCircle
+
+  RadiusText.Size = UDim2.new(1, 0, 0, 20)
+
+  RadiusText.Position = UDim2.new(0, 0, 1, 5)
+
+  RadiusText.BackgroundTransparency = 1
+
+  RadiusText.Text = "FOV: " .. AimbotConfig.FOVRadius
+
+  RadiusText.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+  RadiusText.Font = Enum.Font.GothamBold
+
+  RadiusText.TextSize = 12
+
+  RadiusText.TextScaled = true
+
+  RadiusText.ZIndex = 6
+
+  
+
+  print("✅ Đã tạo vòng tròn FOV với bán kính: " .. AimbotConfig.FOVRadius)
+
+end
+
+
+-- ==================== HÀM TẠO NÚT TRÒN BẬT/TẮT ====================
+
+function CreateCircleToggle()
+
+  -- Xóa nút cũ
+
+  local oldGui = game.CoreGui:FindFirstChild("CircleAimbotToggle")
+
+  if oldGui then oldGui:Destroy() end
+
+  
+
+  local CircleGui = Instance.new("ScreenGui")
+
+  CircleGui.Parent = game.CoreGui
+
+  CircleGui.Name = "CircleAimbotToggle"
+
+  CircleGui.ResetOnSpawn = false
+
+  
+
+  local CircleButton = Instance.new("Frame")
+
+  CircleButton.Parent = CircleGui
+
+  CircleButton.Size = UDim2.new(0, 60, 0, 60)
+
+  CircleButton.Position = UDim2.new(0.02, 0, 0.5, -30)
+
+  CircleButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+
+  CircleButton.BackgroundTransparency = 0.2
+
+  CircleButton.ZIndex = 10
+
+  
+
+  local Corner = Instance.new("UICorner")
+
+  Corner.Parent = CircleButton
+
+  Corner.CornerRadius = UDim.new(1, 0)
+
+  
+
+  -- Viền sáng
+
+  local GlowBorder = Instance.new("Frame")
+
+  GlowBorder.Parent = CircleButton
+
+  GlowBorder.Size = UDim2.new(1.2, 0, 1.2, 0)
+
+  GlowBorder.Position = UDim2.new(-0.1, 0, -0.1, 0)
+
+  GlowBorder.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+
+  GlowBorder.BackgroundTransparency = 0.8
+
+  GlowBorder.ZIndex = 9
+
+  
+
+  local BorderCorner = Instance.new("UICorner")
+
+  BorderCorner.Parent = GlowBorder
+
+  BorderCorner.CornerRadius = UDim.new(1, 0)
+
+  
+
+  -- Chữ trạng thái
+
+  local StatusText = Instance.new("TextLabel")
+
+  StatusText.Parent = CircleButton
+
+  StatusText.Size = UDim2.new(1, 0, 1, 0)
+
+  StatusText.BackgroundTransparency = 1
+
+  StatusText.Text = "OFF"
+
+  StatusText.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+  StatusText.Font = Enum.Font.GothamBold
+
+  StatusText.TextSize = 14
+
+  StatusText.TextScaled = true
+
+  StatusText.ZIndex = 11
+
+  
+
+  local isToggled = false
+
+  
+
+  CircleButton.InputBegan:Connect(function(input)
+
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+
+      isToggled = not isToggled
+
+      if isToggled then
+
+        CircleButton.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+
+        StatusText.Text = "ON"
+
+        AimbotConfig.Enabled = true
+
+        if AimbotConfig.ShowFOV then
+
+          local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+          if circle then circle.Visible = true end
+
+        end
+
+        print("✅ Aimbot đã bật")
+
+      else
+
+        CircleButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+
+        StatusText.Text = "OFF"
+
+        AimbotConfig.Enabled = false
+
+        local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+        if circle then circle.Visible = false end
+
+        print("❌ Aimbot đã tắt")
+
+      end
+
+    end
+
+  end)
+
+  
+
+  print("✅ Đã tạo nút tròn bật/tắt ở góc trái màn hình!")
+
+end
+
+
+-- ==================== TẠO UI CHO TAB AIMBOT ====================
+
+-- Toggle Aimbot
+
+AddToggle(Tab3o, {
+
+  Name = "🔫 Bật/Tắt Aimbot",
+
+  Default = false,
+
+  Callback = function(State)
+
+    AimbotConfig.Enabled = State
+
+    if State then
+
+      print("✅ Đã bật Aimbot")
+
+      if AimbotConfig.ShowFOV then
+
+        local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+        if circle then circle.Visible = true end
+
+      end
+
+    else
+
+      print("❌ Đã tắt Aimbot")
+
+      local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+      if circle then circle.Visible = false end
+
+    end
+
+  end
+
+})
+
+
+-- Team Check
+
+AddToggle(Tab3o, {
+
+  Name = "👥 Team Check",
+
+  Default = false,
+
+  Callback = function(State)
+
+    AimbotConfig.TeamCheck = State
+
+  end
+
+})
+
+
+-- Wall Check
+
+AddToggle(Tab3o, {
+
+  Name = "🧱 Wall Check",
+
+  Default = false,
+
+  Callback = function(State)
+
+    AimbotConfig.WallCheck = State
+
+  end
+
+})
+
+
+-- Blatant Mode
+
+AddToggle(Tab3o, {
+
+  Name = "⚡ Blatant Mode",
+
+  Default = false,
+
+  Callback = function(State)
+
+    AimbotConfig.BlatantMode = State
+
+  end
+
+})
+
+
+-- Smoothness Slider
+
+AddSlider(Tab3o, {
+
+  Name = "🔄 Độ mượt",
+
+  Min = 0,
+
+  Max = 1,
+
+  Default = 0.2,
+
+  Callback = function(Value)
+
+    AimbotConfig.Smoothness = Value
+
+  end
+
+})
+
+
+-- FOV Radius Slider
+
+AddSlider(Tab3o, {
+
+  Name = "👁️ Bán kính FOV",
+
+  Min = 50,
+
+  Max = 500,
+
+  Default = 150,
+
+  Callback = function(Value)
+
+    AimbotConfig.FOVRadius = Value
+
+    -- Cập nhật vòng tròn
+
+    local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+    if circle then
+
+      circle.Size = UDim2.new(0, Value * 2, 0, Value * 2)
+
+      circle.Position = UDim2.new(0.5, -Value, 0.5, -Value)
+
+      -- Cập nhật text
+
+      local text = circle:FindFirstChildWhichIsA("TextLabel")
+
+      if text then
+
+        text.Text = "FOV: " .. Value
+
+      end
+
+    end
+
+  end
+
+})
+
+
+-- Toggle hiển thị vòng tròn
+
+AddToggle(Tab3o, {
+
+  Name = "⭕ Hiển thị vòng tròn FOV",
+
+  Default = false,
+
+  Callback = function(State)
+
+    AimbotConfig.ShowFOV = State
+
+    if State then
+
+      CreateFOVCircle()
+
+    else
+
+      local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+      if circle then circle:Destroy() end
+
+    end
+
+  end
+
+})
+
+
+-- Nút tạo nút tròn
+
+AddButton(Tab3o, {
+
+  Name = "⭕ Tạo nút tròn bật/tắt",
+
+  Callback = function()
+
+    CreateCircleToggle()
+
+  end
+
+})
+
+
+-- Nút xóa vòng tròn
+
+AddButton(Tab3o, {
+
+  Name = "🗑️ Xóa vòng tròn FOV",
+
+  Callback = function()
+
+    local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+    if circle then 
+
+      circle:Destroy() 
+
+      AimbotConfig.ShowFOV = false
+
+      print("✅ Đã xóa vòng tròn FOV")
+
+    else
+
+      print("❌ Không tìm thấy vòng tròn FOV")
+
+    end
+
+  end
+
+})
+
+
+-- Nút xóa nút tròn
+
+AddButton(Tab3o, {
+
+  Name = "🗑️ Xóa nút tròn bật/tắt",
+
+  Callback = function()
+
+    local gui = game.CoreGui:FindFirstChild("CircleAimbotToggle")
+
+    if gui then
+
+      gui:Destroy()
+
+      print("✅ Đã xóa nút tròn")
+
+    else
+
+      print("❌ Không tìm thấy nút tròn")
+
+    end
+
+  end
+
+})
+
+
+-- ==================== HÀM TÌM MỤC TIÊU TRONG VÒNG TRÒN ====================
+
+local function GetTargetInCircle()
+
+  local Camera = workspace.CurrentCamera
+
+  if not Camera then return nil end
+
+  
+
+  local LocalPlayer = game.Players.LocalPlayer
+
+  if not LocalPlayer or not LocalPlayer.Character then return nil end
+
+  
+
+  local closest = nil
+
+  local closestDist = AimbotConfig.FOVRadius
+
+  local center = Camera.CFrame.Position
+
+  local viewportSize = Camera.ViewportSize
+
+  local centerScreen = Vector2.new(viewportSize.X / 2, viewportSize.Y / 2)
+
+  
+
+  for _, player in pairs(game.Players:GetPlayers()) do
+
+    if player ~= LocalPlayer then
+
+      -- Kiểm tra Team
+
+      if AimbotConfig.TeamCheck and player.Team == LocalPlayer.Team then
+
+        continue
+
+      end
+
+      
+
+      local character = player.Character
+
+      if character and character:FindFirstChild("Head") then
+
+        local headPos = character.Head.Position
+
+        local screenPos, onScreen = Camera:WorldToViewportPoint(headPos)
+
+        
+
+        if onScreen then
+
+          local distToCenter = (Vector2.new(screenPos.X, screenPos.Y) - centerScreen).Magnitude
+
+          
+
+          -- Chỉ aim người trong vòng tròn
+
+          if distToCenter <= AimbotConfig.FOVRadius then
+
+            local distance3D = (headPos - center).Magnitude
+
+            
+
+            if distance3D < closestDist then
+
+              -- Kiểm tra tường
+
+              if AimbotConfig.WallCheck then
+
+                local direction = (headPos - center).unit * distance3D
+
+                local params = RaycastParams.new()
+
+                params.FilterDescendantsInstances = {LocalPlayer.Character, Camera}
+
+                params.FilterType = Enum.RaycastFilterType.Blacklist
+
+                local result = workspace:Raycast(center, direction, params)
+
+                if result and result.Instance and result.Instance:IsDescendantOf(character) then
+
+                  closest = player
+
+                  closestDist = distance3D
+
+                end
+
+              else
+
+                closest = player
+
+                closestDist = distance3D
+
+              end
+
+            end
+
+          end
+
+        end
+
+      end
+
+    end
+
+  end
+
+  return closest
+
+end
+
+
+-- ==================== VÒNG LẶP AIMBOT ====================
+
+game:GetService("RunService").RenderStepped:Connect(function()
+
+  if not AimbotConfig.Enabled then return end
+
+  
+
+  local Camera = workspace.CurrentCamera
+
+  if not Camera then return end
+
+  
+
+  local target = GetTargetInCircle()
+
+  
+
+  if target and target.Character and target.Character:FindFirstChild("Head") then
+
+    local targetHead = target.Character.Head.Position
+
+    local speed = AimbotConfig.BlatantMode and 0.8 or AimbotConfig.Smoothness
+
+    
+
+    Camera.CFrame = Camera.CFrame:Lerp(
+
+      CFrame.new(Camera.CFrame.Position, targetHead),
+
+      speed
+
+    )
+
+    
+
+    -- Đổi màu vòng tròn khi có mục tiêu
+
+    if AimbotConfig.ShowFOV then
+
+      local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+      if circle then
+
+        local glow = circle:FindFirstChild("Glow")
+
+        if glow then
+
+          glow.ImageColor3 = Color3.fromRGB(0, 255, 0)
+
+        end
+
+      end
+
+    end
+
+  else
+
+    -- Không có mục tiêu
+
+    if AimbotConfig.ShowFOV then
+
+      local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+      if circle then
+
+        local glow = circle:FindFirstChild("Glow")
+
+        if glow then
+
+          glow.ImageColor3 = Color3.fromRGB(255, 255, 255)
+
+        end
+
+      end
+
+    end
+
+  end
+
+end)
+
+
+-- ==================== PHÍM TẮT ====================
+
+game:GetService("UserInputService").InputBegan:Connect(function(input, gameProcessed)
+
+  if gameProcessed then return end
+
+  
+
+  -- Phím Z: Bật/Tắt Aimbot
+
+  if input.KeyCode == Enum.KeyCode.Z then
+
+    AimbotConfig.Enabled = not AimbotConfig.Enabled
+
+    if AimbotConfig.Enabled then
+
+      print("✅ Aimbot đã bật (phím Z)")
+
+      if AimbotConfig.ShowFOV then
+
+        local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+        if circle then circle.Visible = true end
+
+      end
+
+    else
+
+      print("❌ Aimbot đã tắt (phím Z)")
+
+      local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+      if circle then circle.Visible = false end
+
+    end
+
+  end
+
+  
+
+  -- Phím V: Bật/Tắt hiển thị vòng tròn
+
+  if input.KeyCode == Enum.KeyCode.V then
+
+    AimbotConfig.ShowFOV = not AimbotConfig.ShowFOV
+
+    if AimbotConfig.ShowFOV then
+
+      CreateFOVCircle()
+
+      print("✅ Đã hiển thị vòng tròn FOV")
+
+    else
+
+      local circle = game.CoreGui:FindFirstChild("FOVCircle")
+
+      if circle then 
+
+        circle:Destroy()
+
+        print("❌ Đã ẩn vòng tròn FOV")
+
+      end
+
+    end
+
+  end
+
+end)
